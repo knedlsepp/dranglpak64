@@ -149,11 +149,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1794784101,
-        "narHash": "sha256-r3ws9DvN+I2v+RBehchNj3foeoa/TJzPbWpj5uZFgtY=",
+        "lastModified": 1796594410,
+        "narHash": "sha256-Zs2jeHJpbD2QOwGmxhzRuK/zKVBtXoatBMi7f2vEP0A=",
         "ref": "refs/heads/main",
-        "rev": "e9b8de1bff31ea1413d6ef7196014c7768f52963",
-        "revCount": 700,
+        "rev": "66add936e3328285b4adc3f0e1eb19e91ffe8778",
+        "revCount": 701,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/knedlsepp/nk64"
