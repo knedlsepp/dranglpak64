@@ -8,6 +8,9 @@ Writes to out/ (text converted to paths, so print shops don't need the font):
     tshirt-dtf.svg            Full chrome logo for DTF/digital transfer print
     sticker-cabinet.svg       Logo + QR code to the live dashboard, for the cabinet
     sticker-logo.svg          Logo sticker for visitors to take home
+    poster-schwarz.svg        A3 landscape poster: the logo on black
+    poster-zielflagge.svg     A3 landscape poster: logo between chequered-flag bands
+    poster-vollgas.svg        A3 landscape poster: slanted logo with speed lines
 Also writes ../web/logo.svg and ../web/favicon.svg for the dashboard.
 
 Usage (from this directory):
@@ -270,6 +273,61 @@ def sticker_logo(logo: Logo) -> str:
     return svg(width, height, body + logo.place(logo.chrome("sticker"), margin, margin, logo_width))
 
 
+POSTER_W, POSTER_H = 420, 297  # A3 landscape, mm
+POSTER_ORANGE = "#f28c28"
+
+
+def poster_logo(logo: Logo, uid: str, width: float, transform: str = "") -> str:
+    """The chrome logo centred on the poster, optionally transformed around the centre."""
+    height = width * logo.aspect
+    body = logo.place(logo.chrome(uid), (POSTER_W - width) / 2, (POSTER_H - height) / 2, width)
+    if transform:
+        body = f'<g transform="translate({POSTER_W / 2:g} {POSTER_H / 2:g}) {transform} translate({-POSTER_W / 2:g} {-POSTER_H / 2:g})">{body}</g>'
+    return body
+
+
+def poster_schwarz(logo: Logo) -> str:
+    body = f'<rect width="{POSTER_W}" height="{POSTER_H}" fill="{BLACK}"/>'
+    return svg(POSTER_W, POSTER_H, body + poster_logo(logo, "poster-schwarz", 365))
+
+
+def chequered(y: float, height: float, offset: int) -> str:
+    """Two rows of squares across the poster, like a finish flag."""
+    size = height / 2
+    squares = "".join(
+        f"M{col * size:g} {y + row * size:g}h{size:g}v{size:g}h{-size:g}z"
+        for row in range(2)
+        for col in range(int(POSTER_W / size) + 1)
+        if (row + col + offset) % 2 == 0
+    )
+    return f'<path fill="#f4f4f4" d="{squares}"/>'
+
+
+def poster_zielflagge(logo: Logo) -> str:
+    band, line = 35, 3
+    body = f'<rect width="{POSTER_W}" height="{POSTER_H}" fill="{BLACK}"/>'
+    body += f'<clipPath id="poster-page"><rect width="{POSTER_W}" height="{POSTER_H}"/></clipPath><g clip-path="url(#poster-page)">'
+    body += chequered(0, band, 0) + chequered(POSTER_H - band, band, 1)
+    body += f'<rect y="{band}" width="{POSTER_W}" height="{line}" fill="{POSTER_ORANGE}"/>'
+    body += f'<rect y="{POSTER_H - band - line}" width="{POSTER_W}" height="{line}" fill="{POSTER_ORANGE}"/></g>'
+    return svg(POSTER_W, POSTER_H, body + poster_logo(logo, "poster-zielflagge", 344))
+
+
+def poster_vollgas(logo: Logo) -> str:
+    body = f'<rect width="{POSTER_W}" height="{POSTER_H}" fill="#0b0d12"/>'
+    body += f'<clipPath id="poster-page"><rect width="{POSTER_W}" height="{POSTER_H}"/></clipPath><g clip-path="url(#poster-page)">'
+    # Speed lines above and below the logo: thick at the start, thinner and fainter further out
+    lines = ""
+    for side, y in ((-1, -78), (1, 78)):
+        for i, (thickness, start, opacity) in enumerate([(4.8, 110, 1), (2.6, 200, 0.7), (1.6, 275, 0.45)]):
+            ly = POSTER_H / 2 + y + side * i * 12 - thickness / 2
+            x = start - 60 if side < 0 else -60
+            w = POSTER_W + 120 - start
+            lines += f'<rect x="{x:g}" y="{ly:g}" width="{w:g}" height="{thickness:g}" fill="{POSTER_ORANGE}" opacity="{opacity:g}"/>'
+    body += f'<g transform="rotate(-8 {POSTER_W / 2:g} {POSTER_H / 2:g})">{lines}</g></g>'
+    return svg(POSTER_W, POSTER_H, body + poster_logo(logo, "poster-vollgas", 344, "rotate(-8) skewX(-10)"))
+
+
 def web_logo(logo: Logo) -> str:
     """Scalable, without physical size, for the dashboard header."""
     width = 1000
@@ -302,6 +360,9 @@ def main() -> None:
         "tshirt-dtf": tshirt_dtf(logo),
         "sticker-cabinet": sticker_cabinet(logo),
         "sticker-logo": sticker_logo(logo),
+        "poster-schwarz": poster_schwarz(logo),
+        "poster-zielflagge": poster_zielflagge(logo),
+        "poster-vollgas": poster_vollgas(logo),
     }
     OUT.mkdir(exist_ok=True)
     for name, content in files.items():
