@@ -24,6 +24,11 @@ For hygiene, every tube ends in a replaceable paper mouthpiece.
   <img src="docs/dranglpak64.jpg" alt="The DranglPak64: a Nintendo 64 with a SummerCart64 on top of a grey Rittal cabinet, four controllers plugged in, four transparent peristaltic pumps on the front" width="560">
 </p>
 
+<p align="center">
+  <img src="docs/booth.jpg" alt="The booth at Roboexotica 2026: Mario Kart 64 projected on the wall, the DranglPak64 on a black table with four controllers, hoses running from the pumps to the canister below, the QR code poster on the left and the Campari Orange sign on the right" width="720"><br>
+  <i>The booth at Roboexotica 2026.</i>
+</p>
+
 ## How it works
 
 ```
@@ -65,6 +70,11 @@ Press **L + R + Z** on the title screen: the pumps run for as long as you hold t
 silicone tubes are filled before the first race. (In nk64 this is the "negroni code".)
 
 ## Hardware
+
+<p align="center">
+  <img src="docs/pumps.jpg" alt="The four peristaltic pumps mounted on the front of the open Rittal cabinet, each with its inlet and outlet hose fittings" width="480">
+  <img src="docs/inside.jpg" alt="Inside the cabinet: the 12 V power supply and the DC-DC converter at the top, the Raspberry Pi with the 8-channel relay board in the middle, the four pump motors wired with WAGO terminals at the bottom" width="360">
+</p>
 
 | Part | Price | |
 |---|---:|---|
