@@ -12,15 +12,17 @@ Writes to out/ (text converted to paths, so print shops don't need the font):
     poster-zielflagge.svg     A3 landscape poster: logo between chequered-flag bands
     poster-vollgas.svg        A3 landscape poster: slanted logo with speed lines
     poster-sabotage.svg       A3 portrait poster: QR code to the live dashboard for the queue
+Each poster-*.svg also gets a poster-*.pdf next to it, ready for the copy shop.
 Also writes ../web/logo.svg and ../web/favicon.svg for the dashboard.
 
 Usage (from this directory):
-    nix-shell -p 'python3.withPackages (ps: [ ps.fonttools ps.uharfbuzz ps.segno ps.skia-pathops ])' \
+    nix-shell -p 'python3.withPackages (ps: [ ps.fonttools ps.uharfbuzz ps.segno ps.skia-pathops ps.cairosvg ])' \
         --run 'python3 make_swag.py'
 """
 
 from pathlib import Path
 
+import cairosvg
 import pathops
 import segno
 import uharfbuzz as hb
@@ -386,6 +388,9 @@ def main() -> None:
     for name, content in files.items():
         (OUT / f"{name}.svg").write_text(content)
         print(f"wrote out/{name}.svg")
+        if name.startswith("poster-"):
+            cairosvg.svg2pdf(bytestring=content.encode(), write_to=str(OUT / f"{name}.pdf"))
+            print(f"wrote out/{name}.pdf")
 
 
 if __name__ == "__main__":
