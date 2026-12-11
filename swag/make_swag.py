@@ -11,6 +11,7 @@ Writes to out/ (text converted to paths, so print shops don't need the font):
     poster-schwarz.svg        A3 landscape poster: the logo on black
     poster-zielflagge.svg     A3 landscape poster: logo between chequered-flag bands
     poster-vollgas.svg        A3 landscape poster: slanted logo with speed lines
+    poster-sabotage.svg       A3 portrait poster: QR code to the live dashboard for the queue
 Also writes ../web/logo.svg and ../web/favicon.svg for the dashboard.
 
 Usage (from this directory):
@@ -328,6 +329,22 @@ def poster_vollgas(logo: Logo) -> str:
     return svg(POSTER_W, POSTER_H, body + poster_logo(logo, "poster-vollgas", 344, "rotate(-8) skewX(-10)"))
 
 
+
+def poster_sabotage(logo: Logo) -> str:
+    """A3 portrait for the queue: whoever waits can mess with the drivers from their phone."""
+    w, h = POSTER_H, POSTER_W
+    logo_width = 250
+    body = f'<rect width="{w}" height="{h}" fill="{BLACK}"/>'
+    body += logo.place(logo.chrome("poster-sabotage"), (w - logo_width) / 2, 24, logo_width)
+    body += text("WAITING IN LINE?", w / 2, 102, 13, "#c9ced8", center=True)
+    body += text("SABOTAGE!", w / 2, 138, 24, POSTER_ORANGE, center=True)
+    qr_width = 184
+    body += f'<rect x="{(w - qr_width) / 2 - 4:g}" y="156" width="{qr_width + 8}" height="{qr_width + 8}" rx="8" fill="{WHITE}"/>'
+    body += qr((w - qr_width) / 2, 160, qr_width)
+    body += text(URL.removeprefix("https://"), w / 2, 386, 11, WHITE, center=True)
+    return svg(w, h, body)
+
+
 def web_logo(logo: Logo) -> str:
     """Scalable, without physical size, for the dashboard header."""
     width = 1000
@@ -363,6 +380,7 @@ def main() -> None:
         "poster-schwarz": poster_schwarz(logo),
         "poster-zielflagge": poster_zielflagge(logo),
         "poster-vollgas": poster_vollgas(logo),
+        "poster-sabotage": poster_sabotage(logo),
     }
     OUT.mkdir(exist_ok=True)
     for name, content in files.items():
