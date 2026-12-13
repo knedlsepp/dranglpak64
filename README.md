@@ -121,6 +121,18 @@ or send a message right onto their screen – all harmless on purpose: none pour
   <img src="docs/dashboard.png" alt="The live dashboard: audience actions, today's totals, the current round, live ticker and most frequent mishaps" width="900">
 </p>
 
+## Roboexotica 2026 in numbers
+
+Four days at the booth:
+
+| Day | 🍹 Drunk | Hits | 🥴 Drunk goggles | 💬 Messages | 🫳 Item steals |
+|---|---:|---:|---:|---:|---:|
+| Dec 10 | 3.3 l | 267 | 316 | 78 | 225 |
+| Dec 11 | 3.6 l | 285 | 226 | 49 | 162 |
+| Dec 12 | 4.8 l | 380 | 601 | 234 | 636 |
+| Dec 13 | 1.0 l | 82 | 29 | 10 | 33 |
+| **Total** | **12.7 l** | **1,014** | **1,172** | **371** | **1,056** |
+
 ## Setup
 
 Everything is one NixOS flake: the system, the ROM (built from nk64) and the services.
